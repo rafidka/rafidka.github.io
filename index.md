@@ -1,21 +1,23 @@
 ---
 layout: default
 title: "Rafid - MTS @ Cohere"
-description: "Member of Technical Staff @ Cohere. I build machine learning systems with a focus on search and retrieval to power RAG architectures."
+description: "Member of Technical Staff @ Cohere. I build search and retrieval systems that ground AI agents and RAG in enterprise data."
 ---
 
 # Career Highlights
 
 ## Current Role: Member of Technical Staff @ Cohere
 
-Building and improving **Compass**, an enterprise-grade retrieval platform that powers RAG pipelines. Key contributions include:
+I work on **[Compass](https://cohere.com/compass)**, Cohere's enterprise search and retrieval platform, which grounds [North](https://cohere.com/north) and customer agents in their own data. My focus has shifted from classic RAG pipelines to **agentic search**: giving agents the tools to find, read and reason over enterprise documents, and measuring whether those tools actually help.
 
-- Designed the **end-to-end evaluation framework** with retry mechanisms, checkpointing, and LLM-based evaluation for scalable IR experiments
-- Shipped multiple integrations: **web2compass** for scraping website into Compass, **MCP tooling** for [North](https://cohere.com/north), and **code2compass** for code bases ingestion into Compass for semantic code search
-- Improved **Compass Parser efficiency** for vision-language models, achieving **50% memory reduction** in image-to-markdown tasks
-- Led development of **Compass SDK V2** with async support and built the **Compass Asset Service** for scalable ingestion pipelines
-- Implemented **Postgres-based job queue** replacing Celery for improved reliability in long-running jobs
-- Contributed to open-source by adding **Cohere support to Pydantic-AI**
+- **Agentic search over MCP.** Built the core of the Compass MCP server: semantic, lexical and cross-index search, reranking, index discovery that ranks indexes against the agent's question with Rerank, and SQL and sandboxed Python over tabular files.
+- **Context compression for agents.** Shipped relevant-span excerpts end to end (search API, SDK, MCP tools and UI), so agents read only the passages a reranker scores as relevant to the query instead of whole chunks. Designed and ran the agentic evals that decide whether a change like this ships: repeated paired runs across datasets, token and latency metrics, and a non-inferiority rule on answer correctness. Excerpts cut search-result tokens by up to **29%**, and the evals set the threshold and default for turning them on.
+- **Scalable vision parsing.** Redesigned Compass's document parser for GPU-bound VLM workloads (page-level scheduling with backpressure on the VLM, async I/O, flat workers instead of a forking process pool), rolled out the next-generation parsing model across environments, and cut memory use in image-to-markdown parsing by **50%**.
+- **Evaluation infrastructure.** Built the **end-to-end IR evaluation framework** (checkpointing, retries, LLM-as-a-judge) and Compass's agentic eval task in Cohere's eval harness, with token metrics and paired run comparisons. Ran agent A/B tests on external benchmarks.
+- **Beyond documents.** Built a website crawler that indexes sites into Compass, and a service that keeps Cohere's GitHub repositories continuously indexed (tree-sitter entity extraction, LLM-written summaries, incremental git sync) so agents can search code semantically.
+- **Developer tooling.** Led **Compass SDK v2** (async clients, retries, resumable directory and GCS uploads) and Compass's command-line tool for developers and operators.
+- **Data lifecycle.** Added bulk document deletion and fixed document-retention guarantees for North.
+- Open source: added **Cohere support to Pydantic-AI**.
 
 ## Key Amazon/AWS Achievements
 
@@ -43,11 +45,13 @@ Building and improving **Compass**, an enterprise-grade retrieval platform that 
 
 # Skills & Technologies
 
-**Machine Learning**: PyTorch, CLIP, BERT, LLM evaluation, LLM-as-a-judge, synthetic data generation, information retrieval, multi-modal models, autograd systems
+**Machine Learning**: PyTorch, CLIP, BERT, LLM evaluation, agentic evals, LLM-as-a-judge, synthetic data generation, information retrieval, vision-language models, multi-modal models, autograd systems
 
-**Cloud & Infrastructure**: AWS (ECS, Lambda, Step Functions, DynamoDB, RDS, CloudWatch), Elasticsearch, Docker, PostgreSQL
+**Search & Agents**: Embeddings, rerankers, hybrid (semantic and lexical) search, OpenSearch, Elasticsearch, Model Context Protocol (MCP), vLLM
 
-**Programming Languages**: Python, C++, JavaScript/TypeScript
+**Cloud & Infrastructure**: GCP, Kubernetes, Helm, ArgoCD, GitHub Actions, AWS (ECS, Lambda, Step Functions, DynamoDB, RDS, CloudWatch), Docker, PostgreSQL
+
+**Programming Languages**: Python, Rust, C++, JavaScript/TypeScript
 
 # Publications
 
