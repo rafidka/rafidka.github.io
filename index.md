@@ -76,6 +76,12 @@ I work on **[Compass](https://cohere.com/compass)**, Cohere's enterprise search 
 
 # Reading List
 
+## 2026
+
+- **An Illustrated Guide to AI Agents: Concepts and Code for Building Agents with LLMs, Tools, and Memory** by Maarten Grootendorst and Jay Alammar
+- **Hands-On Large Language Models: Language Understanding and Generation** by Jay Alammar and Maarten Grootendorst
+- **Build a Large Language Model (From Scratch)** by Sebastian Raschka
+
 ## 2025
 
 - **Good Energy: The Surprising Connection Between Metabolism and Limitless Health** by Casey Means and Calley Means
